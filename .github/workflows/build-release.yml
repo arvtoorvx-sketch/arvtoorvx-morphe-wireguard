@@ -17,6 +17,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      - name: Check out patch repository
+        uses: actions/checkout@v4
+
       - name: Install Java
         uses: actions/setup-java@v4
         with:
