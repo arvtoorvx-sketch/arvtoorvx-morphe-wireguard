@@ -30,7 +30,7 @@ After updating this source, patch and install the app again to receive changes.
 
 ## YouTube Music client selector expansion
 
-The YouTube Music **Spoof video streams** client selector is expanded to 11 choices: `TV_SABR`, `TV_SIMPLY`, `VISIONOS_1_03`, `VISIONOS_1_02`, `ANDROID_VR_SABR`, `ANDROID_VR_DASH`, `ANDROID_VR_EXPERIMENTAL`, `ANDROID_XR_SABR`, `ANDROID_XR_DASH`, `ANDROID_MUSIC_NO_SDK`, and `ANDROID_MUSIC_REEL`. The available-client list is expanded with the same 11 enum values so the selector choices are not merely cosmetic. Android VR/XR sign-in and playback remain dependent on Google's service-side behavior.
+The YouTube Music **Spoof video streams** client selector is expanded to 11 choices: `TV_SABR`, `TV_SIMPLY`, `VISIONOS_1_03`, `VISIONOS_1_02`, `ANDROID_VR_SABR`, `ANDROID_VR_DASH`, `ANDROID_VR_EXPERIMENTAL`, `ANDROID_XR_SABR`, `ANDROID_XR_DASH`, `ANDROID_MUSIC_NO_SDK`, and `ANDROID_MUSIC_REEL`. The available-client list is expanded with the same 11 enum values so the selector choices are not merely cosmetic. The standalone source diff is [`youtube-music-11-clients.patch`](youtube-music-11-clients.patch), and the combined WireGuard patch includes the same changes. Android VR/XR sign-in and playback remain dependent on Google's service-side behavior.
 
 ## Changes in v2.2.0
 
