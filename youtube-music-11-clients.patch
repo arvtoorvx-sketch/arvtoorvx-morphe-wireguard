@@ -1,0 +1,65 @@
+diff --git a/patches/src/main/resources/addresources/values/music/arrays.xml b/patches/src/main/resources/addresources/values/music/arrays.xml
+--- a/patches/src/main/resources/addresources/values/music/arrays.xml
++++ b/patches/src/main/resources/addresources/values/music/arrays.xml
+@@ -139,17 +139,27 @@
+     <!-- misc.spoof.spoofVideoStreamsPatch -->
+     <string-array name="morphe_spoof_video_streams_client_type_entries">
+-        <item>Android Music Reel</item>
+-        <item>Android Music No SDK</item>
++        <item>TV</item>
++        <item>TV Simply</item>
++        <item>visionOS 1.03</item>
++        <item>visionOS 1.02</item>
++        <item>Android VR</item>
+         <item>Android VR Downgraded</item>
+-        <item>TV</item>
+-        <item>TV Simply</item>
+-        <item>visionOS</item>
++        <item>Android VR Experimental</item>
++        <item>Android XR</item>
++        <item>Android XR Downgraded</item>
++        <item>Android Music No SDK</item>
++        <item>Android Music Reel</item>
+     </string-array>
+     <string-array name="morphe_spoof_video_streams_client_type_entry_values">
+-        <item>ANDROID_MUSIC_REEL</item>
+-        <item>ANDROID_MUSIC_NO_SDK</item>
+-        <item>ANDROID_VR_DASH</item>
+         <item>TV_SABR</item>
+         <item>TV_SIMPLY</item>
+-        <item>VISIONOS_1_02</item>
++        <item>VISIONOS_1_03</item>
++        <item>VISIONOS_1_02</item>
++        <item>ANDROID_VR_SABR</item>
++        <item>ANDROID_VR_DASH</item>
++        <item>ANDROID_VR_EXPERIMENTAL</item>
++        <item>ANDROID_XR_SABR</item>
++        <item>ANDROID_XR_DASH</item>
++        <item>ANDROID_MUSIC_NO_SDK</item>
++        <item>ANDROID_MUSIC_REEL</item>
+     </string-array>
+
+diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java
+--- a/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java
++++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java
+@@ -11,9 +11,13 @@
+     private static final List<ClientType> AVAILABLE_CLIENTS = List.of(
++            ClientType.TV_SABR,
++            ClientType.TV_SIMPLY,
++            ClientType.VISIONOS_1_03,
++            ClientType.VISIONOS_1_02,
++            ClientType.ANDROID_VR_SABR,
++            ClientType.ANDROID_VR_DASH,
++            ClientType.ANDROID_VR_EXPERIMENTAL,
++            ClientType.ANDROID_XR_SABR,
++            ClientType.ANDROID_XR_DASH,
++            ClientType.ANDROID_MUSIC_NO_SDK,
++            ClientType.ANDROID_MUSIC_REEL
+-            ClientType.TV_SABR,
+-            ClientType.VISIONOS_1_02,
+-            ClientType.ANDROID_MUSIC_NO_SDK,
+-            ClientType.ANDROID_MUSIC_REEL
+-            // If not signed in to Android VR, there may be playback issues.
+-            // Only use it if the user has selected it.
+-            // ClientType.ANDROID_VR_DASH
+     );
