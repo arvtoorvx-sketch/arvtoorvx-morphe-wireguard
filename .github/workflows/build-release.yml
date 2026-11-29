@@ -1,0 +1,94 @@
+name: Build and publish Morphe WireGuard bundle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-release.yml'
+      - 'youtube-music-11-clients.patch'
+      - 'wireguard-prototype.patch'
+      - 'patches-bundle.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.10'
+
+      - name: Install Android SDK packages
+        uses: android-actions/setup-android@v3
+
+      - name: Download pinned public source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/morphe-source"
+          curl -fL --retry 3 \
+            'https://github.com/seo-rii/morphe-wireguard-patches/releases/download/v2.2.0/morphe-wireguard-prototype-source.zip' \
+            -o "$RUNNER_TEMP/morphe-source.zip"
+          unzip -q "$RUNNER_TEMP/morphe-source.zip" -d "$RUNNER_TEMP/morphe-source"
+          ROOT="$(find "$RUNNER_TEMP/morphe-source" -type f -name gradlew -print -quit | xargs -r dirname)"
+          test -n "$ROOT"
+          echo "MORPHE_ROOT=$ROOT" >> "$GITHUB_ENV"
+          echo "MORPHE_SOURCES=$(dirname "$ROOT")" >> "$GITHUB_ENV"
+
+      - name: Apply the 11-client selector patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$MORPHE_ROOT"
+          git apply --check "$GITHUB_WORKSPACE/youtube-music-11-clients.patch"
+          git apply "$GITHUB_WORKSPACE/youtube-music-11-clients.patch"
+
+      - name: Build and test source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$MORPHE_ROOT"
+          export ANDROID_HOME="$ANDROID_SDK_ROOT"
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          export WIREGUARD_GO_BIN="$(command -v go)"
+          sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          gradle_args=(bash ./gradlew
+            --init-script build-support/wireguard-public-sources.init.gradle
+            "-Dmorphe.publicSources=$MORPHE_SOURCES"
+            "-Dmorphe.patchRoot=$PWD" --no-daemon --max-workers=2)
+          "${gradle_args[@]}" :patches:test \
+            :extensions:shared-youtube:library:testDebugUnitTest \
+            :extensions:youtube:testDebugUnitTest \
+            :extensions:music:testDebugUnitTest \
+            :patches:checkStringResources
+          "${gradle_args[@]}" :patches:verifyWireGuardBundleLoading
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+          python3 scripts/verify-wireguard-bundle.py patches/build/libs/patches-2.2.0.mpp \
+            --dexdump "$ANDROID_HOME/build-tools/36.0.0/dexdump"
+          python3 scripts/set-wireguard-defaults.py verify patches/build/libs/patches-2.2.0.mpp \
+            --dexdump "$ANDROID_HOME/build-tools/36.0.0/dexdump"
+          (cd native/wireguard && "$WIREGUARD_GO_BIN" test -race -count=1 ./...)
+          (cd native/wireguard && "$WIREGUARD_GO_BIN" vet ./...)
+          WIREGUARD_JAVA_HOME="$JAVA_HOME" bash scripts/test-wireguard-jni.sh
+          sha256sum patches/build/libs/patches-2.2.0.mpp > "$GITHUB_WORKSPACE/RELEASE-SHA256SUMS.txt"
+          cp patches/build/libs/patches-2.2.0.mpp "$GITHUB_WORKSPACE/morphe-wireguard-youtube-music-2.2.1.mpp"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.2.1
+          name: Morphe WireGuard v2.2.1 — 11 YouTube Music clients
+          generate_release_notes: true
+          files: |
+            morphe-wireguard-youtube-music-2.2.1.mpp
+            RELEASE-SHA256SUMS.txt
