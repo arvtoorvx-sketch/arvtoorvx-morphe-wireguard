@@ -37,8 +37,9 @@ jobs:
             'https://github.com/seo-rii/morphe-wireguard-patches/releases/download/v2.2.0/morphe-wireguard-prototype-source.zip' \
             -o "$RUNNER_TEMP/morphe-source.zip"
           unzip -q "$RUNNER_TEMP/morphe-source.zip" -d "$RUNNER_TEMP/morphe-source"
-          ROOT="$(find "$RUNNER_TEMP/morphe-source" -type f -name gradlew -print -quit | xargs -r dirname)"
+          ROOT="$(find "$RUNNER_TEMP/morphe-source" -type d -name morphe-wireguard -print -quit)"
           test -n "$ROOT"
+          test -f "$ROOT/gradlew"
           echo "MORPHE_ROOT=$ROOT" >> "$GITHUB_ENV"
           echo "MORPHE_SOURCES=$(dirname "$ROOT")" >> "$GITHUB_ENV"
 
