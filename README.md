@@ -28,6 +28,10 @@ The bundle includes the other patches from its upstream base, so choose **one
 patch source per app** instead of combining it with official Morphe patches.
 After updating this source, patch and install the app again to receive changes.
 
+## YouTube Music client selector expansion
+
+The YouTube Music **Spoof video streams** client selector is expanded to 11 choices: `TV_SABR`, `TV_SIMPLY`, `VISIONOS_1_03`, `VISIONOS_1_02`, `ANDROID_VR_SABR`, `ANDROID_VR_DASH`, `ANDROID_VR_EXPERIMENTAL`, `ANDROID_XR_SABR`, `ANDROID_XR_DASH`, `ANDROID_MUSIC_NO_SDK`, and `ANDROID_MUSIC_REEL`. The available-client list is expanded with the same 11 enum values so the selector choices are not merely cosmetic. Android VR/XR sign-in and playback remain dependent on Google's service-side behavior.
+
 ## Changes in v2.2.0
 
 - Update the upstream base from Morphe Patches v2.1.0 to the official
