@@ -13056,7 +13056,7 @@ index 000000000..3995ca4da
 diff --git a/patches/src/main/resources/addresources/values/music/arrays.xml b/patches/src/main/resources/addresources/values/music/arrays.xml
 --- a/patches/src/main/resources/addresources/values/music/arrays.xml
 +++ b/patches/src/main/resources/addresources/values/music/arrays.xml
-@@ -1,13 +1,23 @@
+@@ -139,17 +139,27 @@
      <!-- misc.spoof.spoofVideoStreamsPatch -->
      <string-array name="morphe_spoof_video_streams_client_type_entries">
 -        <item>Android Music Reel</item>
@@ -13097,7 +13097,7 @@ diff --git a/patches/src/main/resources/addresources/values/music/arrays.xml b/p
 diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java
 --- a/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java
 +++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/spoof/SpoofVideoStreamsPatch.java
-@@ -1,14 +1,18 @@
+@@ -11,9 +11,13 @@
      private static final List<ClientType> AVAILABLE_CLIENTS = List.of(
 +            ClientType.TV_SABR,
 +            ClientType.TV_SIMPLY,
